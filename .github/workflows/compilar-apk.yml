@@ -39,15 +39,23 @@ jobs:
           ls "$ANDROID_HOME/platforms"
           ls "$ANDROID_HOME/build-tools"
 
+      - name: Configurar AndroidX
+        working-directory: build-android
+        run: |
+          echo "android.useAndroidX=true" > gradle.properties
+
       - name: Compilar APK
         working-directory: build-android
-        run: gradle --no-daemon assembleDebug
+        run: gradle --no-daemon assembleDebug --stacktrace
 
       - name: Preparar descarga
-        run: cp build-android/build/outputs/apk/debug/*-debug.apk Eventos-Digitales-Studio.apk
+        run: |
+          cp build-android/build/outputs/apk/debug/*-debug.apk Eventos-Digitales-Studio.apk
 
-      - uses: actions/upload-artifact@v4
+      - name: Publicar APK descargable
+        uses: actions/upload-artifact@v4
         with:
           name: Eventos-Digitales-Studio-APK
           path: Eventos-Digitales-Studio.apk
           retention-days: 30
+          if-no-files-found: error
