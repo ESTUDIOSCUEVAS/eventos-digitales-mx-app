@@ -1,36 +1,51 @@
 name: Compilar APK Android
+
 on:
   workflow_dispatch:
   push:
     branches: [main]
+
 permissions:
   contents: read
+
 jobs:
   apk:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Preparar proyecto Android desde la raíz
+
+      - name: Preparar proyecto Android
         run: |
-          mkdir -p build-android/src/main/java/mx/eventosdigitales/studio build-android/src/main/res/drawable
+          mkdir -p build-android/src/main/java/mx/eventosdigitales/studio
+          mkdir -p build-android/src/main/res/drawable
           cp build.gradle settings.gradle google-services.json build-android/
           cp AndroidManifest.xml build-android/src/main/
           cp MainActivity.java StudioMessagingService.java build-android/src/main/java/mx/eventosdigitales/studio/
           cp app_icon.png ic_notification.xml build-android/src/main/res/drawable/
-          sdkmanager 'platforms;android-35' 'build-tools;34.0.0'
-      - name: Compilar APK de prueba
+
+      - name: Verificar SDK
+        run: |
+          echo "$ANDROID_HOME"
+          ls "$ANDROID_HOME/platforms"
+          ls "$ANDROID_HOME/build-tools"
+
+      - name: Compilar APK
         working-directory: build-android
         run: gradle --no-daemon assembleDebug
+
       - name: Preparar descarga
-        run: cp build-android/build/outputs/apk/debug/build-android-debug.apk Eventos-Digitales-Studio.apk || cp build-android/build/outputs/apk/debug/*-debug.apk Eventos-Digitales-Studio.apk
+        run: cp build-android/build/outputs/apk/debug/*-debug.apk Eventos-Digitales-Studio.apk
+
       - uses: actions/upload-artifact@v4
         with:
           name: Eventos-Digitales-Studio-APK
