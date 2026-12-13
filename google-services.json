@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "356014774800",
+    "project_id": "eventos-digitales-studio",
+    "storage_bucket": "eventos-digitales-studio.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:356014774800:android:f3bbf2e38e85ae20c34895",
+        "android_client_info": {
+          "package_name": "mx.eventosdigitales.studio"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCqenMz-BF9KVgpdlCc3WwkYCtSO4TYH3g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
